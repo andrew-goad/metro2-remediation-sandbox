@@ -212,7 +212,8 @@ ORDER BY 1, 2, 3, 4, 5
     }
     $workbookPath = Join-Path $OutputDirectory 'manual_review_handoff.xlsx'
     # The workbook writer reopens the saved sheet and checks all source fields against this validated CSV.
-    & $workbookScript -CsvPath $handoffPath -OutputPath $workbookPath
+    $analysisCsv = Join-Path $OutputDirectory 'manual_review_analysis.csv'
+    & $workbookScript -CsvPath $handoffPath -OutputPath $workbookPath -AnalysisCsvPath $analysisCsv
     $version = Invoke-StudySql $Database @('-At','-c','SHOW server_version')
     $manifest = [ordered]@{
         state = 'verified'; database = $Database; account_count = $AccountCount
@@ -236,6 +237,8 @@ ORDER BY 1, 2, 3, 4, 5
         module2_configured_sha256 = (Get-FileHash -LiteralPath $studyM2 -Algorithm SHA256).Hash
         totals_sha256 = (Get-FileHash -LiteralPath $totalsPath -Algorithm SHA256).Hash
         outcomes_sha256 = (Get-FileHash -LiteralPath $groupsPath -Algorithm SHA256).Hash
+        manual_review_analysis_schema = 'internal_rating_and_2020_standard_applicability_v1'
+        manual_review_analysis_sha256 = (Get-FileHash -LiteralPath $analysisCsv -Algorithm SHA256).Hash
         manual_review_handoff_schema = 'v2'
         manual_review_handoff_rows = $reviewCount
         manual_review_handoff_columns = $handoffColumns

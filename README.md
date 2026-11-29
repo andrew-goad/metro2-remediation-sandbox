@@ -35,7 +35,7 @@ Use the same tool to test a pre-production credit-reporting strategy. In two run
 2. Run `./tools/Run-Metro2Study.ps1 -AccountCount 1000 -CureMonths 3`. Change the threshold to `4` for a second run. Each run creates a fresh database and writes a new result folder.
 3. Use the guide’s commands to open your own account explorer and compare the dated evidence in the two runs. Keep the run receipts, configured SQL, reviewer handoff and comparison together.
 
-[Configure your PowerShell commands](https://andrew-goad.github.io/metro2-remediation-sandbox/run.html) · [Download the self-contained kit](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_PowerShell_Study.zip) · [Inspect the measured comparison](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Threshold_Comparison_1000.json)
+[Configure your PowerShell commands](https://andrew-goad.github.io/metro2-remediation-sandbox/run.html) · [Download the self-contained kit](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_PowerShell_Study_Reader_Edition.zip) · [Inspect the measured comparison](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Threshold_Comparison_1000.json)
 
 ## Two SQL modules
 
@@ -59,3 +59,9 @@ The independent audit reproduced the four featured cases, both study sizes and t
 ## Reporting guidance
 
 CDIA maintains the Metro 2® format and lists the 2026 Credit Reporting Resource Guide®. Approved users can access the current field rules. The detailed field examples use the publicly reviewable 2020 definitions. CDIA retired status 05 in April 2022. The three-current-month cure threshold, severe-event reversal proxy and choice of favorable as-of status for an affected account are sandbox policy choices. [Current CDIA guide and access](https://www.cdiaonline.org/resources/furnishers-of-data-overview/metro2-information/) · [CDIA publications](https://www.cdiaonline.org/publications/) · [Field 17B, 2020 guide](https://autodealerplus.com/dealerzone/metro2.pdf#page=64) · [CDIA retirement of status 05](https://www.cdiaonline.org/ondemand-retirement-of-account-status-05-transferred/) · [Field 25 teaching notes](https://andrew-goad.github.io/metro2-remediation-sandbox/index.html#field-25)
+
+## Reviewer downloads and reuse
+
+[Analyst CSV](docs/downloads/Metro2_Manual_Review_Analysis_25000.csv) · [Field dictionary](docs/downloads/Metro2_Handoff_Field_Dictionary.md) · [Release download checksums](docs/downloads/Metro2_Release_SHA256.txt). The analyst CSV preserves each case and identifies the original and proposed internal modeled ratings and standard 17B applicability separately.
+
+The project code and Andrew’s original documentation use the [MIT License](LICENSE). Referenced Metro 2 guidance and other third-party materials retain their own terms.

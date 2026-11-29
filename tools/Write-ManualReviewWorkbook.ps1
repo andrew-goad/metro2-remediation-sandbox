@@ -6,7 +6,8 @@ Writes the monthly case handoff to a filterable .xlsx using built-in .NET librar
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$CsvPath,
-    [Parameter(Mandatory)][string]$OutputPath
+    [Parameter(Mandatory)][string]$OutputPath,
+    [string]$AnalysisCsvPath
 )
 
 Set-StrictMode -Version Latest
@@ -18,6 +19,13 @@ $culture = [Globalization.CultureInfo]::InvariantCulture
 $source = (Resolve-Path -LiteralPath $CsvPath).ProviderPath
 $output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
 if ([IO.File]::Exists($output)) { throw "Workbook already exists: $output" }
+
+# The optional analyst file shares the workbook's status-specific applicability rule.
+if ($AnalysisCsvPath) {
+    $analysisOutput = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($AnalysisCsvPath)
+    if ($analysisOutput -eq $output -or [IO.File]::Exists($analysisOutput)) { throw "Choose a new analysis CSV path: $analysisOutput" }
+    $analysisTemp = Join-Path ([IO.Path]::GetDirectoryName($analysisOutput)) ([IO.Path]::GetRandomFileName())
+}
 
 # The column order is the public contract of export_manual_review.sql.
 $fields = @('account','review_reason','review_action','bank_impact_start','bank_impact_end','credit_impact_start','credit_impact_through','reporting_as_of','latest_history_month','original_status_17a','original_php_newest_first','post_impact_months','current_streak_start','current_streak_months','cure_months_required','next_history_month','proposed_treatment','proposed_php_newest_first','internal_fields_to_clear','original_payment_rating_17b','original_dofd','proposed_effective_status_17a','proposed_effective_rating_17b','proposed_effective_dofd')
@@ -214,5 +222,31 @@ try {
             }
         }
     } finally { $zip.Dispose() }
+    if ($AnalysisCsvPath) {
+        $columnNames = @{
+            original_payment_rating_17b = 'original_internal_modeled_payment_rating'
+            proposed_effective_rating_17b = 'proposed_internal_modeled_payment_rating'
+            original_standard_17b = 'original_standard_17b_applicability_2020'
+            proposed_standard_17b = 'proposed_standard_17b_applicability_2020'
+        }
+        $writer = New-Object IO.StreamWriter($analysisTemp, $false, $utf8)
+        try {
+            $columns = foreach ($field in $displayFields) {
+                if ($columnNames.ContainsKey($field)) { $columnNames[$field] } else { $field }
+            }
+            $writer.WriteLine(($columns -join ','))
+            foreach ($row in $rows) {
+                $cells = foreach ($field in $displayFields) {
+                    $value = Get-DisplayValue $row $field
+                    '"' + ([string]$value).Replace('"','""') + '"'
+                }
+                $writer.WriteLine(($cells -join ','))
+            }
+        } finally { $writer.Dispose() }
+        [IO.File]::Move($analysisTemp, $analysisOutput)
+    }
     [IO.File]::Move($temp, $output)
-} finally { if ([IO.File]::Exists($temp)) { [IO.File]::Delete($temp) } }
+} finally {
+    if ([IO.File]::Exists($temp)) { [IO.File]::Delete($temp) }
+    if ($AnalysisCsvPath -and [IO.File]::Exists($analysisTemp)) { [IO.File]::Delete($analysisTemp) }
+}

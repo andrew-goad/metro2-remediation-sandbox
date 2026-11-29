@@ -8,6 +8,14 @@ A two-month bank issue led to five proposed monthly corrections on account 24064
 
 [Run your own simulation](https://andrew-goad.github.io/metro2-remediation-sandbox/run.html) · [Read the opening case](https://andrew-goad.github.io/metro2-remediation-sandbox/index.html#consumer-decision) · [Inspect all 13 months](https://andrew-goad.github.io/metro2-remediation-sandbox/scale/index.html#account=24064) · [Open the reviewer’s handoff](https://andrew-goad.github.io/metro2-remediation-sandbox/manual-review/index.html#account=24064)
 
+## Choose a download
+
+**Run a new study.** [Download the PowerShell reader edition](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_PowerShell_Study_Reader_Edition.zip). Its local README and run guide cover installation, parameters and the 187-account example. New runs write an analyst CSV with the explicit internal and standard applicability columns.
+
+**Use the saved queue.** [Analyst CSV](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Manual_Review_Analysis_25000.csv) · [Field dictionary](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Handoff_Field_Dictionary.md). The two columns labeled as ratings in the archived CSV contain internal modeled values. For 24064 they are 6 and 0, while standard 17B is blank on both sides in the historical 2020 layout.
+
+**Reproduce v1.0.0.** The [audited kit](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_PowerShell_Study.zip), archived CSV, workbook and study receipts retain their published bytes. The reader edition and labeled CSV are later supplements. [Verify the release downloads](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Release_SHA256.txt).
+
 ## Three decisions to follow
 
 | Decision | What the evidence shows |
@@ -41,13 +49,13 @@ Choose the account count and cure threshold in the simulation guide. Copy its Po
 
 | Asset | What you can do |
 | --- | --- |
-| [Review workbook](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Manual_Review_25000.xlsx) · [Review CSV](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Manual_Review_25000.csv) | Inspect 3,048 open referrals, their evidence dates, field decisions and next original month. |
-| [PowerShell study kit](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_PowerShell_Study.zip) | Generate a fresh population and run independent checks in PostgreSQL. |
+| [Review workbook](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Manual_Review_25000.xlsx) · [Archived CSV (internal ratings)](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Manual_Review_25000.csv) | Inspect 3,048 open referrals, their evidence dates, field decisions and next original month. |
+| [PowerShell study kit](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_PowerShell_Study_Reader_Edition.zip) | Generate a fresh population and run independent checks in PostgreSQL. |
 | [25,000-account results](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_25000_Results.zip) | Reconcile counts, source versions and native run evidence. |
 | [DBeaver export kit](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_DBeaver_Export.zip) | Build an account explorer from an existing synthetic database. |
 | [Field 25 source exceptions](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Field25_Source_Exceptions_25000.csv) | Investigate 130 retained accounts whose source data already lacked a date called for by their observed status or rating. |
 | [Account-field research CSV](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_Account_Field_Review_25000.csv) | Assign 26 missing required payment ratings to servicing. Three status-65 accounts also need a missing required date. Controlled cases demonstrate how to investigate an uncertain onset or closure. |
-| [Code change log](https://github.com/andrew-goad/metro2-remediation-sandbox/blob/main/CHANGELOG.md) · [SQL changes](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_SQL_Changes.patch) | Compare the candidate with the public source and trace the reason for each correction. |
+| [Code change log](https://github.com/andrew-goad/metro2-remediation-sandbox/blob/main/CHANGELOG.md) · [SQL changes](https://andrew-goad.github.io/metro2-remediation-sandbox/downloads/Metro2_SQL_Changes.patch) | Compare the released SQL with the public source and trace the reason for each correction. |
 
 ## What changed after independent audit
 

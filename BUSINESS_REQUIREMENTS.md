@@ -105,3 +105,8 @@ Three status-65 accounts appear on both field worklists because their status ind
 The 25,000-account run kept 20,506 histories as reported, proposed monthly cleanup on 4,028 accounts and proposed deletion on 466. Those three counts partition the population. The 4,028 account corrections cover 11,071 monthly entries. The three worklists above identify who still has a decision to make. The scaled spring dashboard and the 1,000-account replay are separate populations.
 
 [Validation and measured limits](VALIDATION.md) · [Code changelog](CHANGELOG.md) · [Issue-by-issue audit](CODE_AUDIT.md)
+
+
+### Review file portability
+
+A reviewer exporting a case shall be able to distinguish its internal modeled rating from standard Field 17B applicability on both sides of the proposal. The analyst CSV and workbook use the same side-specific 2020 status rule. The legacy handoff remains available for established imports and audit replay. [Handoff field dictionary](docs/downloads/Metro2_Handoff_Field_Dictionary.md)
