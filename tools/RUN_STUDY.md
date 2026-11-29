@@ -1,18 +1,8 @@
-# Run the 25,000-account study on Windows
+# Run a private Metro 2 study
 
 Use this launcher to generate a fresh population, run the remediation engine, and verify the results. It creates a new PostgreSQL study database. To examine the results already in `metro2_lab`, use the separate [read-only export](README.md).
 
-## Run both modules
-
-Extract the review ZIP. Open PowerShell in the folder containing `src` and `tools`. With your local PostgreSQL server running, enter this command.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./tools/Run-Metro2Study.ps1 -AccountCount 25000
-```
-
-The command uses Windows PowerShell 5.1, the PostgreSQL client and the default connection to `localhost:5432` as `postgres`. The login needs permission to create a database. The execution-policy option applies to this PowerShell process. The launcher finds `psql.exe` on PATH or under a standard PostgreSQL installation. If your settings differ, append the applicable options, such as `-Port 5433`, `-User your_login` or `-Psql "C:\Program Files\PostgreSQL\17\bin\psql.exe"`. Enter your PostgreSQL password if prompted. A matching PostgreSQL password-file entry can handle repeated connections. [PostgreSQL password file on Windows](https://www.postgresql.org/docs/17/libpq-pgpass.html)
-
-The console prints the new database name and output directory, then announces each module. The bundled Module 1 validates the inputs before rebuilding its own tables in one transaction. It keeps the published 70% / 15% / 8% / 4% / 3% starting mix across current, mild, moderate, severe and derogatory profiles. The bundled Module 2 applies the owner's reversal-aware severe-event policy, `REVERSAL_AWARE_SEVERE_V2`. Locate the latest original G, H, J, K or L inside the credit-impact window. An original 0–6 after that event is the model’s proxy for a reversal, through cure confirmation or the last represented month if cure is unconfirmed. With that proxy, the study retains the tradeline and corrects adverse months in scope. Without it, the study selects tradeline deletion (`DA`). Servicing records establish whether a reversal actually occurred. The default cure test requires three consecutive original current months after bank impact ends. Set `-CureMonths` to test another positive integer threshold. Module 2 checks that every original month is present and agrees with the account summary before rebuilding its own tables. For the two cleanup treatments, read `clear_account_status_17a`, `clear_payment_rating_17b` and `clear_date_of_first_delinquency` before applying the sparse field values. A true flag clears the field. For a false flag, use a populated replacement or retain the original. The launcher also runs the independent SQL verifier in the snapshot that produced the three worklists. Read its result in `policy_audit.json`. The manifest records the field policy, verifier and report checksums, the treatment policy identifier, the published baseline revision and the exact bundled SQL checksum. To choose an explicit database name, append `-Database` and a fresh lowercase name. To put the result files on another drive, append `-OutputDirectory` and a new directory path. PostgreSQL stores database tables on the server independently of this file location.
+Start with the 187-account example below, or jump to the [25,000-account run](#run-both-modules). Both commands assume a local PostgreSQL server on port 5432 and a login named `postgres` that can create a database.
 
 ## Open a private 187-account study
 
@@ -27,6 +17,18 @@ if ($LASTEXITCODE -eq 0) { Invoke-Item ./private-187/explorer/index.html }
 ```
 
 Choose your PostgreSQL user if it differs from `postgres`. Confirm that the viewer shows 187 accounts and that a selected account requires four consecutive original current months. The packaged rehearsal’s exact receipt, workbook and source-row totals are under `cohorts/187-cure4/` in the results ZIP. Your new run will have its own database name, capture time and export digest.
+
+## Run both modules
+
+Extract the review ZIP. Open PowerShell in the folder containing `src` and `tools`. With your local PostgreSQL server running, enter this command.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./tools/Run-Metro2Study.ps1 -AccountCount 25000
+```
+
+The command uses Windows PowerShell 5.1, the PostgreSQL client and the default connection to `localhost:5432` as `postgres`. The login needs permission to create a database. The execution-policy option applies to this PowerShell process. The launcher finds `psql.exe` on PATH or under a standard PostgreSQL installation. If your settings differ, append the applicable options, such as `-Port 5433`, `-User your_login` or `-Psql "C:\Program Files\PostgreSQL\17\bin\psql.exe"`. Enter your PostgreSQL password if prompted. A matching PostgreSQL password-file entry can handle repeated connections. [PostgreSQL password file on Windows](https://www.postgresql.org/docs/17/libpq-pgpass.html)
+
+The console prints the new database name and output directory, then announces each module. The bundled Module 1 validates the inputs before rebuilding its own tables in one transaction. It keeps the published 70% / 15% / 8% / 4% / 3% starting mix across current, mild, moderate, severe and derogatory profiles. The bundled Module 2 applies the owner's reversal-aware severe-event policy, `REVERSAL_AWARE_SEVERE_V2`. Locate the latest original G, H, J, K or L inside the credit-impact window. An original 0–6 after that event is the model’s proxy for a reversal, through cure confirmation or the last represented month if cure is unconfirmed. With that proxy, the study retains the tradeline and corrects adverse months in scope. Without it, the study selects tradeline deletion (`DA`). Servicing records establish whether a reversal actually occurred. The default cure test requires three consecutive original current months after bank impact ends. Set `-CureMonths` to test another positive integer threshold. Module 2 checks that every original month is present and agrees with the account summary before rebuilding its own tables. For the two cleanup treatments, read `clear_account_status_17a`, `clear_payment_rating_17b` and `clear_date_of_first_delinquency` before applying the sparse field values. A true flag clears the field. For a false flag, use a populated replacement or retain the original. The launcher also runs the independent SQL verifier in the snapshot that produced the three worklists. Read its result in `policy_audit.json`. The manifest records the field policy, verifier and report checksums, the treatment policy identifier, the published baseline revision and the exact bundled SQL checksum. To choose an explicit database name, append `-Database` and a fresh lowercase name. To put the result files on another drive, append `-OutputDirectory` and a new directory path. PostgreSQL stores database tables on the server independently of this file location.
 
 ## Compare two cure thresholds on the same synthetic population
 

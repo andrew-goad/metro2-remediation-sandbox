@@ -182,7 +182,7 @@ ORDER BY latest_performance_month, account;</code></pre>
       <p>Extract the PowerShell study, open PowerShell in the extracted folder, and run the command below. It creates a fresh PostgreSQL database and keeps the database available for DBeaver. The included guide lists connection options and the output files.</p>
       <pre><code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\Run-Metro2Study.ps1 -AccountCount 25000</code></pre>
       <p>This run used PowerShell 7.7 and PostgreSQL 16.2. An independent SQL check reconstructed the cure dates, credit-impact boundaries, treatment, review decision and monthly changes from original records. It agreed on all 25,000 accounts and 873,193 account-months. The four treatment counts describe this generated population.</p>
-      <p><a href="downloads/Metro2_25000_Results.zip" download>Download counts, run manifest and independent checks</a> · <a href="review.html">Read the code changelog and audit</a></p></details></section><section id="explorer" aria-label="Account explorer" data-study-snapshot="2026-11-27T15:57:11Z"><noscript>Enable JavaScript to browse the account histories.</noscript></section>
+      <p><a href="downloads/Metro2_25000_Results.zip" download>Download counts, run manifest and independent checks</a> (open <code>READ_RESULTS.md</code> after extraction) · <a href="review.html">Read the code changelog and audit</a></p></details></section><section id="explorer" aria-label="Account explorer" data-study-snapshot="2026-11-27T15:57:11Z"><noscript>Enable JavaScript to browse the account histories.</noscript></section>
 
 <section id="manual-handoff" aria-labelledby="handoff-title">
   <p class="eyebrow">Manual review · 25,000-account study</p>

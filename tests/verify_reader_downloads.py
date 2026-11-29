@@ -19,6 +19,16 @@ def verify():
         with (DOWNLOADS / name).open(encoding='utf-8-sig', newline='') as stream:
             return list(csv.DictReader(stream))
 
+    with ZipFile(DOWNLOADS / 'Metro2_PowerShell_Study_Reader_Edition.zip') as kit:
+        readme = kit.read('README.md').decode()
+        assert '(tools/RUN_STUDY.md#open-a-private-187-account-study)' in readme
+        guide = kit.read('tools/RUN_STUDY.md').decode()
+        first_command = guide.split('```powershell\n', 1)[1].splitlines()[0]
+        assert '-AccountCount 187 -CureMonths 4' in first_command
+        assert guide.index('## Open a private 187-account study') < guide.index(first_command)
+    with ZipFile(DOWNLOADS / 'Metro2_25000_Results.zip') as results:
+        assert 'READ_RESULTS.md' in results.namelist()
+
     archived = rows('Metro2_Manual_Review_25000.csv')
     analyst = rows('Metro2_Manual_Review_Analysis_25000.csv')
     with ZipFile(DOWNLOADS / 'Metro2_Manual_Review_25000.xlsx') as workbook:

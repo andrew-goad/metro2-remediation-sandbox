@@ -17,7 +17,7 @@ LOCAL_README = """# Run a private Metro 2 simulation
 
 Use PowerShell 5.1 or 7+, PostgreSQL 15+ with the psql client, and a login that can create a database. Python 3.10+ builds the optional local account explorer. Extract the whole ZIP into a new folder, then open PowerShell there.
 
-1. [Set up and run the 187-account study](tools/RUN_STUDY.md). The four-month example uses a new database and output directory. Its explorer contains your own generated accounts.
+1. [Set up and run the 187-account study](tools/RUN_STUDY.md#open-a-private-187-account-study). The four-month example uses a new database and output directory. Its explorer contains your own generated accounts.
 2. Open the resulting `manual_review_handoff.xlsx` or `manual_review_analysis.csv`. The analyst CSV labels internal modeled ratings and standard Field 17B applicability for each side. [Read the field dictionary](docs/downloads/Metro2_Handoff_Field_Dictionary.md).
 3. [Compare three and four required months](tools/RUN_STUDY.md#compare-two-cure-thresholds-on-the-same-synthetic-population) or [inspect the regression controls](tests/README.md). [DBeaver export instructions](tools/README.md) cover existing studies.
 
