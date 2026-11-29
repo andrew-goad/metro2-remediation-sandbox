@@ -1,5 +1,9 @@
 # Code changelog
 
+## Publication of v1.0.0
+
+The independent publication audit verified the 81-entry candidate, closed both remaining findings and recommended publication. Andrew Goad approved the release. [GitHub release v1.0.0](https://github.com/andrew-goad/metro2-remediation-sandbox/releases/tag/v1.0.0) · [Candidate identities and results](VALIDATION.md#which-candidate-did-each-audit-cover)
+
 ## 27 November 2026 · Keep the selected cure policy fixed
 
 The independent auditor rated private package `a1c3b077f0e3…` **Ready after listed changes**. Its ordinary 1,000-account comparison correctly reported 133 open reviews under three months and 147 under four. Two altered-input paths could still give a reader a false policy result. This update addresses the comparison file and the continuing database study. [Developer retest](docs/retest.html) · [Business requirements](BUSINESS_REQUIREMENTS.md#br-11)
@@ -27,7 +31,7 @@ The independent re-audit found that even a correctly dated monthly correction co
 
 **Measured effect.** On the 25,000-account study, all 873,193 monthly decisions, every effective account field and all 2,340 date clears matched the re-audited release. All 329 pre-incident clear candidates had documented onset and continuous adverse evidence. The current field-research worklist adds 26 missing-rating referrals at statuses 65 (3), 94 (9) and 95 (14). The three at status 65 also appear in the 130 confirmed status/rating-based missing-date exceptions. Neither source worklist overlaps the 3,048 monthly cure reviews. [Three worklists and reconciliation](VALIDATION.md#population-reconciliation) · [Results and receipts](docs/downloads/Metro2_25000_Results.zip)
 
-**Retest.** On the new 55 paired assertions the re-audited release failed 42 and the corrected release failed zero. Both passed the first audit’s 48 controls. The separate SQL verifier passed 22 independently specified accounts and rejected 13 deliberate mutations. Developer retest is complete for these controls. Independent re-review and the owner’s publication decision remain open. [Acceptance results](VALIDATION.md#audit-findings) · [Reviewer handoff](AUDIT_PROMPT.md)
+**Retest.** On the new 55 paired assertions the re-audited release failed 42 and the corrected release failed zero. Both passed the first audit’s 48 controls. The separate SQL verifier passed 22 independently specified accounts and rejected 13 deliberate mutations. Developer retest is complete for these controls. The later 81-entry candidate cleared independent review and was published as v1.0.0. [Acceptance results](VALIDATION.md#audit-findings) · [Reviewer handoff](AUDIT_PROMPT.md)
 
 
 ## 27 November 2026 · Business requirements and validation

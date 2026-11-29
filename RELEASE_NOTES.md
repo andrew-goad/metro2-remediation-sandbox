@@ -2,6 +2,8 @@
 
 **Credit-reporting strategy simulation and reproducible PostgreSQL study**
 
+Published November 27, 2026. [GitHub release v1.0.0](https://github.com/andrew-goad/metro2-remediation-sandbox/releases/tag/v1.0.0) · [Audit dispositions](VALIDATION.md#which-candidate-did-each-audit-cover)
+
 A two-month bank issue led to five proposed monthly corrections on account 24064. The customer was late before the error and continued falling behind after it ended. This PostgreSQL study shows how a bank can protect the consumer, preserve accurate history, and decide what requires another month of review.
 
 [Run your own simulation](https://andrew-goad.github.io/metro2-remediation-sandbox/run.html) · [Read the opening case](https://andrew-goad.github.io/metro2-remediation-sandbox/index.html#consumer-decision) · [Inspect all 13 months](https://andrew-goad.github.io/metro2-remediation-sandbox/scale/index.html#account=24064) · [Open the reviewer’s handoff](https://andrew-goad.github.io/metro2-remediation-sandbox/manual-review/index.html#account=24064)
