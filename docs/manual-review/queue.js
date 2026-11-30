@@ -183,6 +183,15 @@
     byId('queue-id').value = search;
     filter(Math.max(0, pageNumber - 1), inList ? id : null);
     if (['account','reason','page','q'].some(key => params.has(key))) writeAddress(true);
+    if (id && selected && String(selected.account) === id) focusSelected();
+  }
+
+  function focusSelected() {
+    const heading = byId('selected-heading');
+    if (heading) {
+      heading.focus({preventScroll: true});
+      heading.scrollIntoView({block: 'start'});
+    }
   }
   for (const button of flags) button.addEventListener('click', () => {
     reason = button.dataset.reason;
@@ -204,6 +213,7 @@
     search = byId('queue-id').value.trim();
     filter();
     writeAddress();
+    if (selected && search) focusSelected();
   });
   byId('queue-reset').addEventListener('click', () => {
     reason = search = byId('queue-id').value = '';
@@ -219,7 +229,7 @@
     pickedRow = !search;
     render();
     writeAddress();
-    byId('selected-heading').focus();
+    focusSelected();
   });
   window.addEventListener('hashchange', openLocation);
   openLocation();

@@ -2,7 +2,7 @@
 
 A bank error can affect a customer’s credit reporting after the underlying issue ends. This PostgreSQL project follows each synthetic account from the first affected month through a proposed correction, a documented cure, or the next monthly review. The account explorer pairs each proposed decision with the original account fields and dated payment history.
 
-[Open the teaching exhibit](https://andrew-goad.github.io/metro2-remediation-sandbox/index.html) · [Run your own simulation](https://andrew-goad.github.io/metro2-remediation-sandbox/run.html) · [Explore 25,000 accounts](https://andrew-goad.github.io/metro2-remediation-sandbox/scale/index.html) · [Open the monthly review queue](https://andrew-goad.github.io/metro2-remediation-sandbox/manual-review/index.html)
+[Open the teaching exhibit](https://andrew-goad.github.io/metro2-remediation-sandbox/index.html) · [Run your own simulation](https://andrew-goad.github.io/metro2-remediation-sandbox/run.html) · [Explore 25,000 accounts](https://andrew-goad.github.io/metro2-remediation-sandbox/scale/index.html) · [Open the monthly review queue](https://andrew-goad.github.io/metro2-remediation-sandbox/manual-review/index.html) · [All six projects](https://andrew-goad.github.io/)
 
 ## Start with account 24064
 
