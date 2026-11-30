@@ -1,6 +1,6 @@
 # Metro 2 Remediation Sandbox
 
-A bank error can affect a customer’s credit reporting after the underlying issue ends. This PostgreSQL project follows each synthetic account from the first affected month through a proposed correction, a documented cure, or the next monthly review. The account explorer pairs each proposed decision with the original account fields and dated payment history.
+Test how a bank would correct a borrower’s credit history after an error. Generate a synthetic account population in PostgreSQL, choose how many consecutive current months establish recovery, and rerun the same accounts under a different rule. The explorer shows which original months to preserve, which to correct, when to propose deleting a tradeline and which accounts need another month of evidence.
 
 [Open the teaching exhibit](https://andrew-goad.github.io/metro2-remediation-sandbox/index.html) · [Run your own simulation](https://andrew-goad.github.io/metro2-remediation-sandbox/run.html) · [Explore 25,000 accounts](https://andrew-goad.github.io/metro2-remediation-sandbox/scale/index.html) · [Open the monthly review queue](https://andrew-goad.github.io/metro2-remediation-sandbox/manual-review/index.html) · [All six projects](https://andrew-goad.github.io/)
 
