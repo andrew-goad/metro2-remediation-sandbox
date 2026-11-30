@@ -315,3 +315,15 @@ html:has(.portfolio-bar) { scroll-padding-top: 68px; }
   .portfolio-row { gap: 6px; }
   .portfolio-contents > summary, .portfolio-contents[open] > summary { gap: 7px; padding-inline: 6px; }
 }
+
+/* Give the account tools more room on large displays while keeping study prose readable. */
+@media screen and (min-width: 1600px) {
+  .wrap.queue-body, .wrap.scale-layout {
+    width: min(1440px, calc(100% - 96px));
+  }
+  .wrap:not(.scale-layout) > #explorer {
+    width: min(1440px, calc(100vw - 96px));
+    margin-inline-start: calc((100% - min(1440px, 100vw - 96px)) / 2);
+  }
+}
+#selected-heading { scroll-margin-block-start: 1rem }
