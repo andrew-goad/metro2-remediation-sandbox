@@ -219,6 +219,7 @@ summary { color: var(--teal); font-weight: 650 }
   justify-content: space-between;
   gap: 12px;
 }
+.portfolio-identity { display: flex; align-items: center; gap: 8px; }
 .portfolio-brand {
   display: inline-flex;
   min-height: 44px;
@@ -232,6 +233,7 @@ summary { color: var(--teal); font-weight: 650 }
   white-space: nowrap;
 }
 .portfolio-project {
+  text-decoration: none;
   margin-left: 4px;
   border-left: 1px solid #779096;
   padding-left: 12px;
