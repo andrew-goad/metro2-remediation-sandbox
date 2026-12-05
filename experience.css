@@ -1,0 +1,55 @@
+/* F1 reader paths. Existing explorer and engine styles remain unchanged. */
+.reading-paths { display:flex; gap:0; flex-wrap:wrap; padding:0; margin:0; border-bottom:1px solid var(--line); background:white }
+.reading-paths a { flex:1 1 215px; display:block; text-decoration:none; color:var(--ink); padding:15px 20px; border-right:1px solid var(--line); line-height:1.4 }
+.reading-paths a:last-child { border-right:0 }
+.reading-paths a:hover { background:var(--wash) }
+.reading-paths b { display:block; font-size:.82rem; color:var(--teal); letter-spacing:.045em; text-transform:uppercase; margin-bottom:3px }
+.executive-scale { margin:18px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:12px; border-block:1px solid #b8cfca; padding:13px 0 }
+.executive-scale div { min-width:0 }
+.executive-scale dt { font:normal 2.1rem/1.1 var(--serif); color:var(--teal); font-variant-numeric:tabular-nums }
+.executive-scale dd { margin:5px 0 0; font-size:.88rem; line-height:1.4 }
+.executive-scale a { text-decoration:none; color:inherit }
+.executive-scale a:hover { text-decoration:underline }
+.hero .hero-position { font-size:.94rem; line-height:1.5 }
+.decision-basis { margin:22px 0; border:1px solid var(--line); border-top:3px solid var(--teal); padding:20px 24px; background:#f8faf9 }
+.decision-basis h3 { font:normal 1.6rem/1.2 var(--serif); margin-bottom:12px }
+.decision-basis dl { margin:0; display:grid; grid-template-columns:1fr 1fr; gap:14px 28px }
+.decision-basis dt { font-size:.86rem; font-weight:650; color:var(--muted) }
+.decision-basis dd { margin:4px 0 0; line-height:1.4; font-weight:650 }
+.decision-basis .basis-source { margin:16px 0 0; font-size:.86rem; color:var(--muted) }
+.evidence-path { max-width:1000px; padding-block:44px 64px }
+.evidence-path h1 { max-width:20ch; font-size:clamp(2.6rem,5vw,4.3rem) }
+.evidence-path section { border-top:1px solid var(--line); padding-block:28px }
+.evidence-path h2 { font-size:clamp(1.9rem,3vw,2.6rem) }
+.evidence-path .evidence-table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+.evidence-table th,.evidence-table td { padding:11px 12px 11px 0; border-bottom:1px solid var(--line); text-align:left; vertical-align:top }
+.evidence-table th { font-weight:650 }
+.evidence-table caption { text-align:left; padding-bottom:10px; color:var(--muted); font-size:.9rem }
+.evidence-path .method-list { list-style:none; counter-reset:method; padding:0 }
+.method-list li { counter-increment:method; border-bottom:1px solid var(--line); padding:18px 0 18px 45px; position:relative }
+.method-list li:before { content:counter(method,decimal-leading-zero); position:absolute; top:17px; left:0; color:var(--teal); font:normal 1.5rem var(--serif) }
+.method-list strong { display:block; margin-bottom:5px }
+.method-list p { margin-bottom:8px }
+.scope-note { font-size:.91rem; border-left:3px solid #b08037; padding-left:15px; color:var(--muted) }
+@media(max-width:680px) {
+ .reading-paths a { flex-basis:100%; padding:11px 0; border-right:0; border-bottom:1px solid var(--line) }
+ .reading-paths a:last-child { border-bottom:0 }
+ .reading-paths b { display:inline; margin-right:6px }
+ .decision-basis { padding:16px }
+ .decision-basis dl { grid-template-columns:1fr; gap:12px }
+ .evidence-path { padding-block:28px 40px }
+ .evidence-table { font-size:.88rem }
+ .evidence-table th,.evidence-table td { padding-right:8px }
+}
+@media print {
+ .reading-paths,.portfolio-bar,.evidence-path .actions { display:none }
+ .executive-scale,.decision-basis { break-inside:avoid; background:white }
+ .evidence-path { max-width:none; padding:0 }
+ .evidence-path h1 { font-size:30pt }
+ .evidence-path h2 { font-size:19pt }
+ .evidence-path section { padding-block:16px }
+ .evidence-table { font-size:10pt }
+}
+
+/* Bridge the retained legacy Contents arrow to the shared +/− control. */
+.portfolio-shell .portfolio-contents > summary::after, .portfolio-shell .portfolio-contents[open] > summary::after { width:auto; height:auto; border:0; transform:none; }

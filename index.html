@@ -1,25 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A two-month bank issue leads to five proposed credit-history corrections. Explore Andrew Goad’s PostgreSQL study of 25,000 synthetic accounts, the decisions behind each correction, and a PowerShell tool for testing your own strategy.">
+<meta name="description" content="Test credit-reporting corrections after a bank error. Trace each proposed change to original account history, compare recovery rules, and identify the evidence needed to close a review.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Metro 2 Remediation Sandbox | Credit Furnishing Corrections">
-<meta property="og:description" content="Use payment history profile (PHP) records to decide which months to correct or preserve after a bank error, when to propose deleting a tradeline and what evidence would close the case.">
+<meta property="og:title" content="Correct credit histories · Metro 2 Remediation Sandbox">
+<meta property="og:description" content="Test credit-reporting corrections after a bank error. Trace each proposed change to original account history, compare recovery rules, and identify the evidence needed to close a review.">
 <meta property="og:url" content="https://andrew-goad.github.io/metro2-remediation-sandbox/">
 <meta property="og:image" content="https://andrew-goad.github.io/metro2-remediation-sandbox/share-account-24064.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Account 24064. November's late mark stays. December through April receive five proposed corrections; monthly review stays open.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Metro 2 Remediation Sandbox | Credit Furnishing Corrections">
-<meta name="twitter:description" content="Use payment history profile (PHP) records to decide which months to correct or preserve after a bank error, when to propose deleting a tradeline and what evidence would close the case.">
-<title>Five months to correct · Metro 2 Remediation Sandbox</title>
-<link rel="stylesheet" href="history.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="explorer.css">
-</head><body id="top"><a class="skip" href="#consumer-decision">Skip to the case</a>
-<header class="portfolio-bar">
-  <div class="portfolio-row">
-    <div class="portfolio-identity"><a class="portfolio-brand" href="https://andrew-goad.github.io/" aria-label="Andrew R. Goad’s portfolio"><span class="portfolio-monogram" aria-hidden="true">AG</span>Andrew R. Goad</a><a class="portfolio-project" href="#top">Metro 2 remediation</a></div>
-    <details class="portfolio-contents" id="portfolio-contents">
+<meta name="twitter:title" content="Correct credit histories · Metro 2 Remediation Sandbox">
+<meta name="twitter:description" content="Test credit-reporting corrections after a bank error. Trace each proposed change to original account history, compare recovery rules, and identify the evidence needed to close a review.">
+<title>Correct credit histories · Metro 2 Remediation Sandbox</title>
+<link rel="stylesheet" href="history.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="explorer.css"><link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="portfolio-shell.css"></head><body id="top" class="portfolio-experience"><a class="skip" href="#consumer-decision">Skip to the case</a>
+<header class="portfolio-shell"><div class="portfolio-shell-inner"><div class="portfolio-shell-row"><a class="portfolio-home" href="https://andrew-goad.github.io/">Andrew R. Goad</a><a class="portfolio-title" href="#top">Metro 2 Remediation Sandbox</a><details class="portfolio-contents" id="portfolio-contents">
       <summary>Contents</summary>
       <nav aria-label="Study contents">
+        <a href="evidence-path.html">Decision brief · 1 / 5 / 15 minutes</a>
         <a href="#consumer-decision">Opening case · Account 24064</a>
         <a href="#cure">Confirmed cure</a>
         <a href="#dashboard-case">Charge-off reversal</a>
@@ -35,26 +33,27 @@
         <a href="manual-review/index.html">Manual review queue</a>
         <a href="https://github.com/andrew-goad/metro2-remediation-sandbox">GitHub repository</a>
       </nav>
-    </details>
-  </div>
-</header>
+    </details></div><nav class="portfolio-tabs" aria-label="Project"><a href="index.html" aria-label="Overview" aria-current="page">Overview</a><a href="scale/index.html" aria-label="Evidence explorer"><span class="portfolio-tab-full">Evidence explorer</span><span class="portfolio-tab-short" aria-hidden="true">Evidence</span></a><a href="evidence-path.html#controls" aria-label="Methods &amp; parameters"><span class="portfolio-tab-full">Methods &amp; parameters</span><span class="portfolio-tab-short" aria-hidden="true">Methods</span></a><a href="run.html" aria-label="Run your own">Run your own</a><a href="evidence-path.html#limits" aria-label="Assumptions &amp; next steps"><span class="portfolio-tab-full">Assumptions &amp; next steps</span><span class="portfolio-tab-short" aria-hidden="true">Assumptions</span></a></nav></div></header>
 <main><aside class="loaded-cohort" id="retained-route" hidden><div class="wrap">
 <strong id="ex-cohort"></strong><p>The Account explorer on this page reads your exported data. The featured cases and the 25,000-account queue use published study data.</p>
 <a href="#explorer">Explore the loaded accounts</a> · <a href="scale/index.html">Open the separate 25,000-account example</a>
 </div></aside><div class="mast"><div class="wrap hero">
-<div class="opening"><p class="eyebrow">Metro 2 Remediation Sandbox</p><h1>A two-month bank issue. Five months to correct.</h1>
-<p class="deck">The customer was already late when the bank made an error. Would they have caught up without it? We can’t know. In this study, the bank gives the consumer the benefit of that uncertainty and preserves the history it knows was accurate.</p>
+<div class="opening"><p class="eyebrow">Metro 2 Remediation Sandbox</p><h1>Correct credit histories after a bank error.</h1>
+<p class="deck">Test which credit-history entries to correct, which accurate months to preserve, and what evidence is needed to close a review.</p>
 <p class="hero-position">I built two PostgreSQL modules to test those decisions across 25,000 synthetic accounts. You can run the same tool, change the cure rule, and see which customers would need another month of review.</p>
+<dl class="executive-scale" aria-label="Retained 25,000-account study"><div><dt><a href="#scale-study">11,071</a></dt><dd>proposed monthly corrections<br>across 4,028 accounts</dd></div><div><dt><a href="#manual-handoff">3,048</a></dt><dd>distinct accounts still needing<br>cure review</dd></div></dl>
 <div class="actions"><a class="button primary" href="#consumer-decision">Follow account 24064</a><a class="button secondary" href="run.html">Run your own simulation</a></div></div>
-<figure class="lead-trace" aria-labelledby="trace-title"><figcaption><p class="plot-kicker">Account 24064 · Nov 2023 – Apr 2024</p><h2 id="trace-title">Which months change?</h2><p>Choose a month to compare the original history with the proposed correction.</p></figcaption>
+<figure class="lead-trace" aria-labelledby="trace-title"><figcaption><p class="plot-kicker">Account 24064 · Nov 2023 – Apr 2024</p><h2 id="trace-title">A two-month bank issue. Five months to correct.</h2><p>Choose a month to compare the original history with the proposed correction.</p></figcaption>
 <div class="trace-grid"><div class="trace-group"><span class="trace-phase">Before</span><div class="trace-buttons"><button type="button" aria-controls="lead-month-detail" aria-pressed="false" aria-label="November 2023, 1 to 1" data-date="November 2023" data-why="November predates the bank issue. The customer was 30–59 days late. That accurate entry stays in the proposed history."><span>Nov</span><strong>1 → 1</strong></button></div></div><div class="trace-group"><span class="trace-phase">Bank issue</span><div class="trace-buttons"><button type="button" aria-controls="lead-month-detail" aria-pressed="false" aria-label="December 2023, 2 to D" data-date="December 2023" data-why="The issue begins. The original record shows 60–89 days past due. The bank proposes suppressing this affected month."><span>Dec</span><strong>2 → D</strong></button><button type="button" aria-controls="lead-month-detail" aria-pressed="false" aria-label="January 2024, 3 to D" data-date="January 2024" data-why="The issue ends while the original record shows 90–119 days past due. January is corrected. The case stays open for evidence after the issue."><span>Jan</span><strong>3 → D</strong></button></div></div><div class="trace-group"><span class="trace-phase">After issue</span><div class="trace-buttons"><button type="button" aria-controls="lead-month-detail" aria-pressed="true" aria-label="February 2024, 4 to D" data-date="February 2024" data-why="The issue has ended. February is still 120–149 days past due. The bank extends the correction into February while it watches for recovery."><span>Feb</span><strong>4 → D</strong></button><button type="button" aria-controls="lead-month-detail" aria-pressed="false" aria-label="March 2024, 5 to D" data-date="March 2024" data-why="March is 150–179 days past due. The credit impact continues, so the bank corrects March and checks the next original month."><span>Mar</span><strong>5 → D</strong></button><button type="button" aria-controls="lead-month-detail" aria-pressed="false" aria-label="April 2024, 6 to D" data-date="April 2024" data-why="April reaches 180 or more days past due. Three months have passed since the issue ended. All three were late. The next review needs May’s original performance."><span>Apr</span><strong>6 → D</strong></button></div></div></div>
 <p class="trace-key">1–6 = increasing delinquency · D = no history reported</p>
 <div class="trace-detail" id="lead-month-detail" aria-live="polite" aria-atomic="true"><h3>February 2024</h3><p>The issue has ended. February is still 120–149 days past due. The bank extends the correction into February while it watches for recovery.</p></div></figure></div></div>
 <div class="paper wrap">
+<nav class="reading-paths" aria-label="Choose a reading depth"><a href="evidence-path.html#decision"><b>1 minute</b>The decision and its scale</a><a href="#consumer-decision"><b>5 minutes</b>Inspect the dated case</a><a href="evidence-path.html#controls"><b>15 minutes</b>Trace the rules and controls</a></nav>
 <section id="consumer-decision" class="lead-case" aria-labelledby="decision-title">
 <header><p class="eyebrow">Account 24064 · 25,000-account study</p>
 <h2 id="decision-title">January ended the bank issue. It didn’t end the credit impact.</h2>
 <p class="lead-intro">The reviewer has two decisions to make. Which entries can the bank correct now? What evidence would justify closing the case?</p></header>
+<div class="decision-basis" aria-label="Account 24064 decision basis"><h3>The closure test is still unmet.</h3><dl><div><dt>Decision snapshot / latest original month</dt><dd>May 1, 2024 / April 2024</dd></div><div><dt>Original current streak / policy requirement</dt><dd>0 / 3 consecutive current months</dd></div><div><dt>Supported correction</dt><dd>Five monthly entries: December–April</dd></div><div><dt>Next evidence to request</dt><dd>May performance, in the June 1 snapshot</dd></div></dl><p class="basis-source">Cure start and confirmation remain unestablished. <a href="manual-review/index.html#account=24064">Inspect the retained handoff</a> · <a href="evidence-path.html#case">Read the complete decision basis</a></p></div>
 <div class="decision-months">
 <article><p class="month-label">November 2023</p><h3>Keep the accurate late mark</h3><p>The original delinquency began November 1, before the bank’s error. November’s late mark stays visible. The original date and monthly history remain available for audit.</p></article>
 <article><p class="month-label">December 2023 – April 2024</p><h3>Correct five affected months</h3><p>The bank issue runs from December through January. February, March and April are all still delinquent. The sandbox suppresses the two issue months and the three that follow. April is the provisional end of credit impact.</p></article>
