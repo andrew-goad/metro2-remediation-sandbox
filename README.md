@@ -1,6 +1,6 @@
 # Metro 2 Remediation Sandbox
 
-Test how a bank would correct a borrower’s credit history after an error. Generate a synthetic account population in PostgreSQL, choose how many consecutive current months establish recovery, and rerun the same accounts under a different rule. The explorer shows which original months to preserve, which to correct, when to propose deleting a tradeline and which accounts need another month of evidence.
+**Correct credit histories after a bank error.** Test how a bank would correct a borrower’s credit history and decide what evidence is still needed before review can close. Generate a synthetic account population in PostgreSQL, choose how many consecutive current months establish recovery, and rerun the same accounts under a different rule. The explorer shows which original months to preserve, which to correct, when to propose deleting a tradeline and which accounts need another month of evidence.
 
 [Open the teaching exhibit](https://andrew-goad.github.io/metro2-remediation-sandbox/index.html) · [Run your own simulation](https://andrew-goad.github.io/metro2-remediation-sandbox/run.html) · [Explore 25,000 accounts](https://andrew-goad.github.io/metro2-remediation-sandbox/scale/index.html) · [Open the monthly review queue](https://andrew-goad.github.io/metro2-remediation-sandbox/manual-review/index.html) · [All six projects](https://andrew-goad.github.io/)
 
@@ -26,6 +26,10 @@ On May 1 the bank elects current status `11` and proposes clearing the active da
 Account status (17A) describes the condition on the Date of Account Information. The first Payment History Profile (PHP) byte describes the previous reporting month. Only original current months count toward cure. An original `D` means that month’s payment history is unavailable. It supplies no evidence that an earlier delinquency ended. An unrelated later status or delinquency onset can remain accurate when an older month needs correction.
 
 Read the [business requirements](https://github.com/andrew-goad/metro2-remediation-sandbox/blob/main/BUSINESS_REQUIREMENTS.md) for the rules behind these cases and the [validation report](https://github.com/andrew-goad/metro2-remediation-sandbox/blob/main/VALIDATION.md) for the observed results.
+
+## Read at the depth you need
+
+The [decision brief](https://andrew-goad.github.io/metro2-remediation-sandbox/evidence-path.html) connects a one-minute management decision to a five-minute account review and a fifteen-minute trace through the published controls. Account 24064 keeps its known pre-issue late mark, receives five proposed monthly corrections and remains open for the next original reporting month. The 25,000-account study leaves 3,048 distinct accounts in cure review. These are reading paths, not measured reader-comprehension results.
 
 ## Run your own simulation
 
